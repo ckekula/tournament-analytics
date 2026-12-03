@@ -1,10 +1,9 @@
 # Tournament Data Analytics
 
-A sport-agnostic, end-to-end data engineering pipeline. Tournament data is modelled in a Neo4j graph, captured as change events, streamed through Kafka into Apache Iceberg tables, and transformed into analytics-ready datasets using a Medallion Architecture (Apache Spark + dbt).
+A sport-agnostic, end-to-end data engineering pipeline. Tournament data is modelled in a Neo4j graph, captured using CDC, streamed through Kafka into Apache Iceberg tables, and transformed into analytics-ready datasets with a Medallion Architecture using Apache Spark + dbt.
 
 ## Table of Contents
 
-- [Overview](#overview)
 - [Architecture](#architecture)
 - [Graph Schema](#graph-schema)
 - [Change Data Capture](#change-data-capture)
@@ -13,22 +12,6 @@ A sport-agnostic, end-to-end data engineering pipeline. Tournament data is model
 - [Orchestration and CI/CD](#orchestration-and-cicd)
 - [Tech Stack](#tech-stack)
 - [Current Scope and Limitations](#current-scope-and-limitations)
-
-## Overview
-
-| Aspect | Detail |
-|---|---|
-| Source of truth | Neo4j (graph schema) |
-| Change capture | APOC triggers with a transactional outbox |
-| Transport | Kafka |
-| Ingestion | Kafka Connect Iceberg Sink |
-| Storage | Apache Iceberg on Ceph (S3-compatible), Nessie catalog |
-| Transformation | Apache Spark (Bronze, Silver) and dbt (Gold) |
-| Orchestration | Apache Airflow (event-triggered) |
-| Delivery | Docker, GitHub Actions |
-| Sports modelled | Basketball, Track & Field |
-| Formats modelled | Knockout, Round-robin |
-| Gold output | Win prediction features |
 
 ## Architecture
 
